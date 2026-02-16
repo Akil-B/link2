@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>System Diagnostic</title>
+<style>
+body {
+  margin:0;
+  background:black;
+  color:#00ff00;
+  font-family: monospace;
+}
+#box {
+  padding:20px;
+}
+.bar {
+  width:0%;
+  height:20px;
+  background:#00ff00;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+<div id="box">
+<h2>Initializing System Scan...</h2>
+<p id="text"></p>
+<div class="bar" id="bar"></div>
+</div>
+
+<script>
+let msgs = [
+"Loading modules...",
+"Scanning system files...",
+"Checking memory...",
+"Running diagnostics...",
+"Finalizing scan..."
+];
+
+let i=0;
+let w=0;
+let t=document.getElementById("text");
+let b=document.getElementById("bar");
+
+function run(){
+ if(i<msgs.length){
+   t.innerHTML += msgs[i]+"<br>";
+   i++;
+ }
+ if(w<=100){
+   b.style.width=w+"%";
+   w+=2;
+ }
+ if(i===msgs.length && w>100){
+   setTimeout(()=>{document.body.innerHTML="<h1 style='color:#00ff00;text-align:center;margin-top:40vh;'>😂 JUST A PRANK!</h1>";},1000);
+   clearInterval(loop);
+ }
+}
+
+let loop=setInterval(run,150);
+</script>
+</body>
+</html>
